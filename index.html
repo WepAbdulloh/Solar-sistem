@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Solar System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0ff;
+            font-weight: 600;
+        }
+        
+        .solar-system {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sun {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 50%, #ff5722 100%);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 10;
+            box-shadow: 0 0 50px #ffeb3b, 0 0 100px #ff9800;
+            animation: sunPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .orbit {
+            position: absolute;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .orbit-1 { width: 200px; height: 200px; animation-duration: 8s; }
+        .orbit-2 { width: 260px; height: 260px; animation-duration: 12s; }
+        .orbit-3 { width: 320px; height: 320px; animation-duration: 16s; }
+        .orbit-4 { width: 380px; height: 380px; animation-duration: 20s; }
+        .orbit-5 { width: 440px; height: 440px; animation-duration: 24s; }
+        .orbit-6 { width: 500px; height: 500px; animation-duration: 28s; }
+        .orbit-7 { width: 560px; height: 560px; animation-duration: 32s; }
+        .orbit-8 { width: 620px; height: 620px; animation-duration: 36s; }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            top: -15px;
+            right: -15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .planet:hover {
+            transform: scale(1.3);
+            z-index: 20;
+        }
+        
+        .mercury { width: 20px; height: 20px; background: #8c7853; }
+        .venus { width: 25px; height: 25px; background: #ffc649; }
+        .earth { width: 30px; height: 30px; background: linear-gradient(45deg, #4fc3f7, #2e7d32); }
+        .mars { width: 25px; height: 25px; background: #d32f2f; }
+        .jupiter { width: 50px; height: 50px; background: linear-gradient(45deg, #ff8a65, #d84315); top: -25px; right: -25px; }
+        .saturn { width: 45px; height: 45px; background: #ffb74d; top: -22px; right: -22px; }
+        .uranus { width: 35px; height: 35px; background: #4fc3f7; top: -17px; right: -17px; }
+        .neptune { width: 35px; height: 35px; background: #3f51b5; top: -17px; right: -17px; }
+        
+        .planet-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .planet-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .planet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .planet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4);
+        }
+        
+        .planet-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .planet-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+        }
+        
+        .planet-facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .fact-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .manga-character {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            animation: float 3s ease-in-out infinite;
+            z-index: 100;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .solar-system {
+                height: 400px;
+            }
+            
+            .orbit-1 { width: 120px; height: 120px; }
+            .orbit-2 { width: 150px; height: 150px; }
+            .orbit-3 { width: 180px; height: 180px; }
+            .orbit-4 { width: 210px; height: 210px; }
+            .orbit-5 { width: 240px; height: 240px; }
+            .orbit-6 { width: 270px; height: 270px; }
+            .orbit-7 { width: 300px; height: 300px; }
+            .orbit-8 { width: 330px; height: 330px; }
+            
+            .sun {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .planet {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🌟 Solar System 🌟</h1>
+            <p class="subtitle">Explore the cosmic adventure of our solar system!</p>
+        </div>
+        
+        <div class="solar-system">
+            <div class="sun"></div>
+            
+            <div class="orbit orbit-1">
+                <div class="planet mercury" data-planet="mercury"></div>
+            </div>
+            <div class="orbit orbit-2">
+                <div class="planet venus" data-planet="venus"></div>
+            </div>
+            <div class="orbit orbit-3">
+                <div class="planet earth" data-planet="earth"></div>
+            </div>
+            <div class="orbit orbit-4">
+                <div class="planet mars" data-planet="mars"></div>
+            </div>
+            <div class="orbit orbit-5">
+                <div class="planet jupiter" data-planet="jupiter"></div>
+            </div>
+            <div class="orbit orbit-6">
+                <div class="planet saturn" data-planet="saturn"></div>
+            </div>
+            <div class="orbit orbit-7">
+                <div class="planet uranus" data-planet="uranus"></div>
+            </div>
+            <div class="orbit orbit-8">
+                <div class="planet neptune" data-planet="neptune"></div>
+            </div>
+        </div>
+        
+        <div class="planet-info" id="planetInfo">
+            <div class="planet-card">
+                <h3 class="planet-name">☿️ Mercury</h3>
+                <p class="planet-description">The smallest and fastest planet! Mercury races around the Sun in just 88 Earth days. It's super hot during the day and freezing cold at night!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Closest to Sun</span>
+                    <span class="fact-tag">No atmosphere</span>
+                    <span class="fact-tag">88 day year</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♀️ Venus</h3>
+                <p class="planet-description">The hottest planet in our solar system! Venus is covered in thick clouds that trap heat. It spins backwards compared to most planets!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Hottest planet</span>
+                    <span class="fact-tag">Thick clouds</span>
+                    <span class="fact-tag">Spins backwards</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">🌍 Earth</h3>
+                <p class="planet-description">Our beautiful home planet! Earth is the only known planet with life. It has water, air, and the perfect distance from the Sun for life to thrive!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Only planet with life</span>
+                    <span class="fact-tag">71% water</span>
+                    <span class="fact-tag">One moon</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♂️ Mars</h3>
+                <p class="planet-description">The Red Planet! Mars gets its color from iron oxide (rust) on its surface. It has the largest volcano in the solar system - Olympus Mons!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Red planet</span>
+                    <span class="fact-tag">Two moons</span>
+                    <span class="fact-tag">Largest volcano</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♃ Jupiter</h3>
+                <p class="planet-description">The giant of our solar system! Jupiter is so big that all other planets could fit inside it. It has a famous Great Red Spot - a storm bigger than Earth!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Largest planet</span>
+                    <span class="fact-tag">Great Red Spot</span>
+                    <span class="fact-tag">79+ moons</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♄ Saturn</h3>
+                <p class="planet-description">The ringed beauty! Saturn has amazing rings made of ice and rock. It's so light that it would float in water if there was a bathtub big enough!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Beautiful rings</span>
+                    <span class="fact-tag">Would float</span>
+                    <span class="fact-tag">82+ moons</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♅ Uranus</h3>
+                <p class="planet-description">The tilted ice giant! Uranus spins on its side like a rolling ball. It's made mostly of water, methane, and ammonia ices, giving it a blue-green color!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Spins sideways</span>
+                    <span class="fact-tag">Ice giant</span>
+                    <span class="fact-tag">27+ moons</span>
+                </div>
+            </div>
+            
+            <div class="planet-card">
+                <h3 class="planet-name">♆ Neptune</h3>
+                <p class="planet-description">The windiest planet! Neptune has the strongest winds in the solar system, reaching speeds of up to 2,100 km/h. It's a beautiful deep blue color!</p>
+                <div class="planet-facts">
+                    <span class="fact-tag">Strongest winds</span>
+                    <span class="fact-tag">Deep blue</span>
+                    <span class="fact-tag">14+ moons</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="manga-character" onclick="showFunFact()">🚀</div>
+    
+    <script>
+        // Create twinkling stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Fun facts array
+        const funFacts = [
+            "🌟 Did you know? One day on Venus is longer than one year on Venus!",
+            "🚀 Jupiter's moon Europa might have an ocean under its icy surface!",
+            "⭐ Saturn's rings are made of billions of ice and rock particles!",
+            "🌍 Earth is the only planet not named after a Roman or Greek god!",
+            "🔴 Mars has seasons just like Earth, but they last twice as long!",
+            "💫 The Sun is so big that 1.3 million Earths could fit inside it!",
+            "🌙 Jupiter has 79 known moons - that's like having 79 different moons in the sky!",
+            "❄️ Neptune is so far from the Sun that it takes 165 Earth years to orbit once!"
+        ];
+        
+        let factIndex = 0;
+        
+        function showFunFact() {
+            const fact = funFacts[factIndex];
+            factIndex = (factIndex + 1) % funFacts.length;
+            
+            // Create a custom modal for the fun fact
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            const factBox = document.createElement('div');
+            factBox.style.cssText = `
+                background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+                padding: 30px;
+                border-radius: 20px;
+                max-width: 500px;
+                text-align: center;
+                color: white;
+                font-size: 1.2rem;
+                font-weight: 600;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            factBox.innerHTML = `
+                <div style="margin-bottom: 20px;">${fact}</div>
+                <button onclick="this.parentElement.parentElement.remove()" style="
+                    background: rgba(255, 255, 255, 0.2);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 15px;
+                    color: white;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'">
+                    Cool! 🌟
+                </button>
+            `;
+            
+            modal.appendChild(factBox);
+            document.body.appendChild(modal);
+            
+            // Add CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes slideIn {
+                    from { transform: translateY(-50px) scale(0.8); }
+                    to { transform: translateY(0) scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+        
+        // Planet hover effects
+        document.querySelectorAll('.planet').forEach(planet => {
+            planet.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 0 30px rgba(255, 255, 255, 0.8)';
+            });
+            
+            planet.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.3)';
+            });
+        });
+        
+        // Initialize stars
+        createStars();
+        
+        // Add some sparkle effects
+        setInterval(() => {
+            const sparkle = document.createElement('div');
+            sparkle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: white;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 5;
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                animation: sparkle 2s ease-out forwards;
+            `;
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }, 3000);
+        
+        // Add sparkle animation
+        const sparkleStyle = document.createElement('style');
+        sparkleStyle.textContent = `
+            @keyframes sparkle {
+                0% { opacity: 0; transform: scale(0); }
+                50% { opacity: 1; transform: scale(1); }
+                100% { opacity: 0; transform: scale(0); }
+            }
+        `;
+        document.head.appendChild(sparkleStyle);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c476c8856d5868',t:'MTc1NDcxMzI1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
